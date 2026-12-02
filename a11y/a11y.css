@@ -32,7 +32,7 @@ html[data-filter=inv] img, html[data-filter=inv] video { filter: invert(1) hue-r
 .a-skip:focus { left: 0; }
 
 /* o botão flutuante padrão do VLibras fica escondido: a barra do Nuppy abre o tradutor */
-[vw] [vw-access-button] { display: none !important; }
+[vw] [vw-access-button], [vw] .access-button, [vw] [vw-access-button] * { display: none !important; visibility: hidden !important; pointer-events: none !important; }
 
 /* ---------- texto: espaçamentos e fonte ---------- */
 body[data-lh="1"] :where(p,li,summary,label,small,legend,span,div) { line-height: 1.9 !important; }
@@ -114,7 +114,7 @@ body.a-ruler-on .a-ruler { display: block; }
 
 /* ---------- barra lateral ---------- */
 #nuppy-a11y-root { pointer-events: auto; font-family: var(--a-sans); }
-#a11y-rail { position: fixed; right: .5rem; top: 50%; transform: translateY(-50%); z-index: 60; display: flex; flex-direction: column; gap: .4rem; background: var(--a-surface); padding: .4rem; border-radius: 1rem; border: 2px solid var(--a-ink); }
+#a11y-rail { position: fixed; right: .5rem; top: auto; bottom: 7rem; transform: none; z-index: 60; display: flex; flex-direction: column; gap: .4rem; background: var(--a-surface); padding: .4rem; border-radius: 1rem; border: 2px solid var(--a-ink); }
 #a11y-rail button { width: 48px; height: 48px; border-radius: .8rem; border: 2px solid var(--a-ink); background: var(--a-bg); color: var(--a-ink); cursor: pointer; display: grid; place-items: center; position: relative; padding: 0; }
 #a11y-rail button:hover, #a11y-rail button[aria-expanded=true] { background: var(--a-ink); color: var(--a-bg); }
 html.hc #a11y-rail button:hover, html.hc #a11y-rail button[aria-expanded=true] { background: #ffe600; color: #000; }

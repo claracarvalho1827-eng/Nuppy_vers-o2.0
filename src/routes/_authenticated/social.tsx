@@ -30,6 +30,7 @@
  *  • Texto dos botões      -> strings em pt-BR espalhadas (use Ctrl+F).
  * ========================================================================== */
 
+import { createPortal } from "react-dom";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import {
   useSuspenseQuery,
@@ -726,7 +727,7 @@ function NewPostButton() {
         <Plus className="size-5" />
       </button>
 
-      {open && (
+      {open && typeof document !== "undefined" && createPortal(
         <div
           className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm grid place-items-end sm:place-items-center"
           onClick={() => setOpen(false)}
@@ -734,7 +735,7 @@ function NewPostButton() {
           <form
             onClick={(e) => e.stopPropagation()}
             onSubmit={submit}
-            className="w-full max-w-[480px] bg-card rounded-t-3xl sm:rounded-3xl p-6 space-y-4 max-h-[92vh] overflow-y-auto"
+            className="w-full max-w-[480px] bg-card rounded-t-3xl sm:rounded-3xl p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] space-y-4 max-h-[92dvh] overflow-y-auto"
           >
             <div>
               <h3 className="font-display text-xl text-brand">Novo post</h3>
@@ -813,7 +814,8 @@ function NewPostButton() {
               Cancelar
             </button>
           </form>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );
