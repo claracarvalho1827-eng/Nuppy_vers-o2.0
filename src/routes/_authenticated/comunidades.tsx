@@ -243,8 +243,7 @@ function CreateModal({ onClose }: { onClose: () => void }) {
         <div className="flex justify-center">
           <ImageUpload bucket="place-photos" shape="wide" value={form.cover_url} onChange={(url) => setForm((f) => ({ ...f, cover_url: url }))} label="Foto de capa" />
         </div>
-        <div className="grid grid-cols-[80px_1fr] gap-3">
-          <input className="nuppy-input pl-4 text-center text-xl" placeholder="🐾" value={form.emoji} onChange={(e) => setForm((f) => ({ ...f, emoji: e.target.value }))} />
+        <div>
           <input className="nuppy-input pl-4" placeholder="Nome da comunidade" required value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} />
         </div>
         <textarea
@@ -339,16 +338,7 @@ function EditModal({
           />
         </div>
 
-        <div className="grid grid-cols-[80px_1fr] gap-3">
-          <input
-            className="nuppy-input pl-4 text-center text-xl"
-            placeholder="🐾"
-            value={form.emoji}
-            onChange={(e) =>
-              setForm((f) => ({ ...f, emoji: e.target.value }))
-            }
-          />
-
+        <div>
           <input
             className="nuppy-input pl-4"
             placeholder="Nome da comunidade"
