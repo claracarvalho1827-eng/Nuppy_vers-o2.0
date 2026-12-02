@@ -64,7 +64,7 @@ function ConfigPage() {
 
       <Link to="/perfil" className="mx-4 mt-6 flex items-center gap-3 nuppy-card p-3">
         <div className="size-12 rounded-full bg-muted overflow-hidden grid place-items-center">
-          {profile?.avatar_url ? <img src={profile.avatar_url} alt="" className="w-full h-full object-cover" /> : <span>🐾</span>}
+          {profile?.avatar_url ? <img src={profile.avatar_url} alt="" className="w-full h-full object-cover" /> : null}
         </div>
         <div className="flex-1 min-w-0">
           <p className="font-display text-brand truncate">@{profile?.username ?? "seu_perfil"}</p>

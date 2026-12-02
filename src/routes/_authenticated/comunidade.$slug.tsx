@@ -24,7 +24,6 @@ export const Route = createFileRoute("/_authenticated/comunidade/$slug")({
   notFoundComponent: () => (
     <MobileShell>
       <div className="p-8 text-center">
-        <div className="text-6xl mb-2">🐾</div>
         <p className="font-display text-brand">Comunidade não encontrada</p>
         <Link to="/comunidades" className="text-primary text-sm mt-2 inline-block">Voltar</Link>
       </div>
@@ -214,10 +213,10 @@ function Chat({ slug }: { slug: string }) {
           <ChevronLeft className="size-5 text-brand" />
         </button>
         <div className="size-10 rounded-full bg-gradient-to-br from-primary/30 to-accent grid place-items-center text-xl overflow-hidden">
-          {community.cover_url ? <img src={community.cover_url} alt="" className="w-full h-full object-cover" /> : (community.emoji ?? "🐾")}
+          {community.cover_url ? <img src={community.cover_url} alt="" className="w-full h-full object-cover" /> : null}
         </div>
         <div className="flex-1 min-w-0">
-          <h1 className="font-display text-brand truncate">{community.emoji} {community.name}</h1>
+          <h1 className="font-display text-brand truncate">{community.name}</h1>
           <p className="text-[11px] text-muted-foreground flex items-center gap-1">
             <Users className="size-3" /> {community.community_members.length} membros
           </p>
@@ -227,7 +226,7 @@ function Chat({ slug }: { slug: string }) {
       <div ref={scrollRef} className="flex-1 overflow-y-auto px-3 py-4 space-y-2 nuppy-bg min-h-0">
         {messages.length === 0 ? (
           <div className="text-center text-sm text-muted-foreground py-10">
-            Ainda sem mensagens. Diga oi para a comunidade! 👋
+            Ainda sem mensagens. Diga oi para a comunidade!
           </div>
         ) : messages.map((m) => {
           const mine = m.user_id === userId;

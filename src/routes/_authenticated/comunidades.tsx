@@ -121,7 +121,6 @@ function List() {
     <div className="px-4 mt-4 space-y-2 pb-24">
       {data.length === 0 ? (
         <div className="p-8 text-center">
-          <div className="text-6xl mb-2">👥</div>
           <p className="font-display text-brand">Nenhuma comunidade ainda</p>
         </div>
       ) : (
@@ -141,14 +140,12 @@ function List() {
                     alt=""
                     className="w-full h-full object-cover"
                   />
-                ) : (
-                  (c.emoji ?? "🐾")
-                )}
+                ) : null}
               </div>
 
               <div className="flex-1 min-w-0">
                 <h3 className="font-display text-brand truncate">
-                  {c.emoji} {c.name}
+                  {c.name}
                 </h3>
                 {c.description && (
                   <p className="text-xs text-muted-foreground line-clamp-1">
